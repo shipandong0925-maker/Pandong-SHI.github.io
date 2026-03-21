@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>生活 on ShiPanDong&#39;s Blog</title>
+    <link>https://example.org/categories/%E7%94%9F%E6%B4%BB/</link>
+    <description>Recent content in 生活 on ShiPanDong&#39;s Blog</description>
+    <generator>Hugo</generator>
+    <language>zh</language>
+    <lastBuildDate>Sun, 31 Aug 2025 10:00:00 +0800</lastBuildDate>
+    <atom:link href="https://example.org/categories/%E7%94%9F%E6%B4%BB/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2021-2024年的总结（上）</title>
+      <link>https://example.org/posts/2021-2024-summary/</link>
+      <pubDate>Sun, 31 Aug 2025 10:00:00 +0800</pubDate>
+      <guid>https://example.org/posts/2021-2024-summary/</guid>
+      <description>一份详细的2021到2024的总结，回顾这四年的成长。</description>
+    </item>
+    <item>
+      <title>Buy Me a Coffee</title>
+      <link>https://example.org/posts/buy-me-coffee/</link>
+      <pubDate>Mon, 03 Jun 2019 10:00:00 +0800</pubDate>
+      <guid>https://example.org/posts/buy-me-coffee/</guid>
+      <description>如果你喜欢我的工作或觉得它们有帮助，可以考虑给我买杯咖啡以鼓励我创建更多项目。</description>
+    </item>
+  </channel>
+</rss>

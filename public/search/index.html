@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh"
+  x-data
+  :class="$store.darkMode.isDark() ? 'dark' : 'light'"
+  :data-theme="$store.darkMode.theme()">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搜索 | ShiPanDong&#39;s Blog</title>
+
+    
+
+<link rel="canonical" href="https://example.org/search/" />
+
+
+
+<meta name="author" content="ShiPanDong" />
+<meta name="description" content="" />
+
+
+
+<meta name="generator" content="Hugo 0.158.0">
+
+
+<meta property="og:url" content="https://example.org/search/">
+  <meta property="og:site_name" content="ShiPanDong&#39;s Blog">
+  <meta property="og:title" content="Search">
+  <meta property="og:locale" content="zh">
+  <meta property="og:type" content="article">
+
+
+
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Search">
+
+
+
+
+  
+
+<link rel="stylesheet" href="/css/output.min.css" />
+
+<style>[x-cloak] { display: none !important; }</style>
+
+
+
+     
+
+    
+
+    <script>
+      window.lightTheme = 'emerald'
+      window.darkTheme = 'forest'
+
+      ;(function() {
+        const isDark = ('hugo-theme-dream-is-dark' in localStorage)
+          ? window.localStorage.getItem('hugo-theme-dream-is-dark') === 'y'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches
+        const theme = isDark ? window.darkTheme : window.lightTheme
+
+        document.documentElement.setAttribute('data-theme', theme)
+      })()
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.15.1/dist/cdn.min.js" integrity="sha256-Rmqrc5SKeSLTSnQ9shSKWmJco1ks8c1hLI8UG2Np03M=" crossorigin="anonymous"></script>
+  </head>
+
+  <body x-data="{
+    flip: false,
+  }">
+    
+    <div id="dream-global-bg"></div>
+
+    
+<nav class="mt-4 lg:mt-8 py-4">
+
+  
+  <div class="container flex justify-between px-4">
+  
+    <section class="flex items-center gap-4">
+      <div class="avatar cursor-pointer hover:avatar-online" @click="flip = !flip" title="翻转一下！">
+        <div class="h-10 rounded-full">
+          <img src="https://avatars.githubusercontent.com/u/26524503?s=400&amp;u=&amp;v=4" alt="ShiPanDong&#39;s Blog" />
+        </div>
+      </div>
+    </section>
+
+    <section class="hidden sm:flex sm:items-center sm:gap-2 md:gap-4 ml-[10px]">
+
+      
+      <div>
+        
+        <a href="https://example.org/" class="text-lg font-semibold cursor-pointer">
+          ShiPanDong&#39;s Blog
+        </a>
+        
+        
+        <div class="text-base-content/60 text-sm">越努力越幸运</div>
+        
+      </div>
+      
+    </section>
+
+    
+    
+      
+    
+
+    <div class="flex-1 flex justify-center" style="margin-top: 15px; margin-left: -15px;">
+      <div x-data="{ icons: [
+        { name: 'sunny', status: 'n' },
+        { name: 'moon', status: 'y' },
+        { name: 'desktop', status: 'auto' }
+      ] }" class="hidden sm:flex items-center gap-2 h-8 px-2 bg-base-100 border border-base-content/30 rounded-full">
+        <template x-for="icon in icons">
+          <div
+            role="button"
+            tabindex="0"
+            :aria-label="'Select ' + icon.name + ' mode'"
+            class="group inline-flex justify-center items-center p-1 rounded-full cursor-pointer hover:bg-primary"
+            :class="$store.darkMode.icon() === icon.name && 'bg-primary'"
+            @click="$store.darkMode.toggle(icon.status)"
+          >
+            <ion-icon
+              :name="`${icon.name}-outline`"
+              class="group-hover:text-primary-content"
+              :class="$store.darkMode.icon() === icon.name && 'text-primary-content'"
+            ></ion-icon>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <div class="dropdown dropdown-end sm:hidden">
+      <div tabindex="0" role="button" class="btn btn-ghost btn-square" aria-label="Select an option">
+        <ion-icon name="menu" class="text-2xl"></ion-icon>
+      </div>
+      <ul tabindex="0" class="dropdown-content menu w-36 bg-base-100 rounded-box z-1 shadow-md">
+        
+
+
+
+<li>
+  <a class="inline-flex items-center p-2 cursor-pointer" href="https://example.org/" title="首页">
+    <ion-icon name="home-outline"></ion-icon>
+    首页
+  </a>
+</li>
+
+
+
+
+
+
+
+
+<li>
+  <div role="link" tabindex="0" class="inline-flex items-center p-2 cursor-pointer" @click="flip = !flip" title="关于">
+    <ion-icon name="information-circle"></ion-icon>关于</div>
+</li>
+
+
+
+
+
+
+
+<li>
+  <a class="group inline-flex items-center p-2 cursor-pointer" href="/search" title="搜索">
+    <ion-icon name="search"></ion-icon>
+    搜索
+  </a>
+</li>
+
+
+
+
+<li>
+  <a class="inline-flex items-center p-2 cursor-pointer" href="/posts" title="归档">
+    <ion-icon name="archive"></ion-icon>
+    归档
+  </a>
+</li>
+
+
+
+
+<li>
+  <a class="inline-flex items-center p-2 cursor-pointer" href="/categories" title="所有分类">
+    <ion-icon name="grid"></ion-icon>
+    所有分类
+  </a>
+</li>
+
+
+
+
+<li>
+  <a class="inline-flex items-center p-2 cursor-pointer" href="/tags" title="所有标签">
+    <ion-icon name="pricetags"></ion-icon>
+    所有标签
+  </a>
+</li>
+
+
+
+
+
+
+      </ul>
+    </div>
+    <section class="hidden sm:flex sm:items-center sm:gap-2 md:gap-4">
+      
+
+      
+      
+      
+      
+<a class="group inline-flex items-center p-2 rounded-full cursor-pointer hover:bg-primary" href="/" title="首页">
+  <ion-icon class="group-hover:text-primary-content" name="home-outline"></ion-icon>
+</a>
+
+
+      
+      
+
+
+
+
+<div role="link" tabindex="0" class="text-sm font-semibold cursor-pointer hover:underline" @click="flip = !flip" title="关于">关于</div>
+
+
+
+
+
+      
+      
+<a class="group inline-flex items-center p-2 rounded-full cursor-pointer hover:bg-primary" href="/search" title="搜索">
+  <ion-icon class="group-hover:text-primary-content" name="search"></ion-icon>
+</a>
+
+
+      
+
+      <div class="dropdown dropdown-end dropdown-hover">
+        <div tabindex="0" role="button" class="group inline-flex items-center p-2 rounded-full cursor-pointer hover:bg-primary" aria-label="Select an option">
+          <ion-icon class="group-hover:text-primary-content text-xl" name="menu"></ion-icon>
+        </div>
+        <ul tabindex="0" class="dropdown-content menu w-36 bg-base-100 rounded-box z-1 shadow-xl">
+          
+          
+<li>
+  <a class="inline-flex items-center p-2 cursor-pointer" href="/posts" title="归档">
+    <ion-icon name="archive"></ion-icon>
+    归档
+  </a>
+</li>
+
+
+          
+          
+<li>
+  <a class="inline-flex items-center p-2 cursor-pointer" href="/categories" title="所有分类">
+    <ion-icon name="grid"></ion-icon>
+    所有分类
+  </a>
+</li>
+
+
+          
+          
+<li>
+  <a class="inline-flex items-center p-2 cursor-pointer" href="/tags" title="所有标签">
+    <ion-icon name="pricetags"></ion-icon>
+    所有标签
+  </a>
+</li>
+
+
+          
+
+          
+        </ul>
+      </div>
+      
+    </section>
+  </div>
+</nav>
+
+
+    <div class="flip-container" :class="{ 'flip-it': flip }">
+      <div class="flipper">
+        <div class="front">
+          <div class="container">
+            
+<div class="mt-8 lg:mt-12 px-4" x-data="{
+  search: '',
+  results: [],
+  searching: false,
+  doSearch() {
+    if (!this.search.trim()) { this.results = []; return; }
+    this.searching = true;
+    this.results = window.fuse ? window.fuse.search(this.search.trim()) : [];
+    this.searching = false;
+  }
+}">
+  <label for="search" class="input w-full">
+    <input id="search" name="search" type="text" class="grow" placeholder="搜索" x-model.debounce="search" @keydown.enter.prevent="doSearch()" />
+    <button type="button" class="btn btn-ghost" @click="doSearch()" aria-label="Search">
+      <ion-icon name="search"></ion-icon>
+    </button>
+  </label>
+
+  <div class="mt-4">
+    <template x-if="searching"><p>搜索中...</p></template>
+    <template x-if="!searching && results.length === 0 && search.trim() !== ''"><p>未找到结果</p></template>
+    <ul class="space-y-2" x-show="results.length > 0">
+      <template x-for="item in results" :key="item.item.url">
+        <li>
+          <a :href="item.item.url" class="text-primary hover:underline" x-text="item.item.title"></a>
+        </li>
+      </template>
+    </ul>
+  </div>
+</div>
+
+
+
+            
+<footer class="flex flex-col items-center gap-4 px-4 py-12">
+
+  <div class="text-center">
+  <div class="flex justify-center items-center gap-4 mb-2">
+    <a href="https://github.com/Pandong-SHI" target="_blank" aria-label="GitHub" class="text-base-content/80 hover:text-primary">
+      <ion-icon name="logo-github" class="text-xl"></ion-icon>
+    </a>
+    <a href="/wechat/" aria-label="微信" class="text-base-content/80 hover:text-primary">
+      <ion-icon name="logo-wechat" class="text-xl"></ion-icon>
+    </a>
+    <a href="/qq/" aria-label="QQ" class="text-base-content/80 hover:text-primary">
+      <ion-icon name="chatbubble-outline" class="text-xl"></ion-icon>
+    </a>
+  </div>
+  <p>Copyright © 2025-2026 shipandong All rights reserved</p>
+</div>
+
+</footer>
+
+          </div>
+        </div>
+        <div class="back">
+          <div class="container">
+            
+            <div class="dream-grid dream-grid-about">
+  
+  
+  
+  <div class="w-full md:w-1/2 lg:w-1/3 xl:w-1/4 p-4 dream-column">
+    <article
+      class="card bg-base-100 hover:bg-base-content/10 shadow-xl dark:border dark:border-base-content/30"
+    >
+      <div class="card-body">
+        <div class="card-title">关于我</div>
+
+        <div class="prose dark:prose-invert">
+          <p>Hi，这里是师潘东的博客。</p>
+<p>我将在这里存放我的作品以及生活上的事情，欢迎与我进行交流。</p>
+
+        </div>
+      </div>
+    </article>
+  </div>
+  
+  
+
+  
+
+  
+</div>
+
+            
+
+            
+<footer class="flex flex-col items-center gap-4 px-4 py-12">
+
+  <div class="text-center">
+  <div class="flex justify-center items-center gap-4 mb-2">
+    <a href="https://github.com/Pandong-SHI" target="_blank" aria-label="GitHub" class="text-base-content/80 hover:text-primary">
+      <ion-icon name="logo-github" class="text-xl"></ion-icon>
+    </a>
+    <a href="/wechat/" aria-label="微信" class="text-base-content/80 hover:text-primary">
+      <ion-icon name="logo-wechat" class="text-xl"></ion-icon>
+    </a>
+    <a href="/qq/" aria-label="QQ" class="text-base-content/80 hover:text-primary">
+      <ion-icon name="chatbubble-outline" class="text-xl"></ion-icon>
+    </a>
+  </div>
+  <p>Copyright © 2025-2026 shipandong All rights reserved</p>
+</div>
+
+</footer>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+  <script src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
+
+  
+  
+    
+  
+  <script src="/js/grid.min.js"></script>
+
+
+
+
+  
+
+<script src="/js/main.min.js"></script>
+
+    
+
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js" integrity="sha256-42IbU8t3tOwwbexB7ZVRHm3YDRf65aBPPjRtIUufj5I=" crossorigin="anonymous"></script>
+<script>
+  var fuseData = [{"author":"ShiPanDong","avatar":null,"categories":["技术"],"description":"\u003ch2 id=\"概览\"\u003e概览\u003c/h2\u003e\n\u003ch2 id=\"项目简介\"\u003e项目简介\u003c/h2\u003e\n\u003cul\u003e\n\u003cli\u003e时序分析功能是电子取证软件中一个依据时间信息检索的功能，包括日历视图和柱状图视图两个部分。它尝试去解决针对办案人员在电子取证时，对特定时间段下的可疑信息进行指向性检索的痛点和需求。\u003c/li\u003e\n\u003cli\u003e它是我在南京拓界信息实习（25.9-26.2）期间负责的一个小功能。目前该产品已经上线，以下我将对我所完成的功能进行脱敏展示。\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch2 id=\"项目亮点\"\u003e项目亮点\u003c/h2\u003e\n\u003cul\u003e\n\u003cli\u003e针对案件关联信息前后时间阶段，挖掘并分析了取证人员的痛点和需求，产出项目方向\u003c/li\u003e\n\u003cli\u003e设计了该功能的外观，结构，使用墨刀制作了原型\u003c/li\u003e\n\u003cli\u003e配备记事本功能，可将不同事件与信息串联展示\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch2 id=\"我的工作\"\u003e我的工作\u003c/h2\u003e\n\u003cul\u003e\n\u003cli\u003e参与前期该功能需求讨论\u003c/li\u003e\n\u003cli\u003e设计并根据需求不断修改，经历四次迭代版本\u003c/li\u003e\n\u003cli\u003e提交需求文档和对接功能的开发\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch2 id=\"设计产出\"\u003e设计产出\u003c/h2\u003e\n\u003cp\u003e如图所示\n\u003cimg src=\"https://test-srt1540.oss-cn-beijing.aliyuncs.com/time-analysis.png\" alt=\"time-analysis\"\u003e\u003c/p\u003e\n\u003ch2 id=\"产品设计\"\u003e产品设计\u003c/h2\u003e\n\u003ch3 id=\"设计目的\"\u003e设计目的\u003c/h3\u003e\n\u003cp\u003e在对美亚超级分析大师的竞品调研中，发现其时序分析功能设计简陋且搜索结果堆状展示，无明显区分功能；同时期部分客户透露对某段时间的信息进行特异化搜索的需求，因此决定加入时序分析功能\u003c/p\u003e\n\u003ch3 id=\"设计过程\"\u003e设计过程\u003c/h3\u003e\n\u003cp\u003e第一次设计时，仅凭感觉进行设计，第一版设计如图所示。\n\u003cimg src=\"https://test-srt1540.oss-cn-beijing.aliyuncs.com/time1-1.png\" alt=\"time1-1\"\u003e\u003c/p\u003e\n\u003cp\u003e讨论后存在的问题有：\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e1.检索粒度太大，会造成使用不确定性，影响软件稳定性；\u003c/li\u003e\n\u003cli\u003e2.柱状图很难判断时间；\u003c/li\u003e\n\u003cli\u003e3.原型保真度低\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003e第二次设计，基于以上意见，设计出第二版如图。该方案下，将视图分为日历视图和柱状图视图；并将检索粒度变成应用；\n讨论后存在问题有：\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e1.日历视图应将十二月整体展示；\u003c/li\u003e\n\u003cli\u003e2.筛选功能太细致，造成用户使用负担；\u003c/li\u003e\n\u003cli\u003e3.柱状图界面的指标太多;\u003c/li\u003e\n\u003cli\u003e4.柱状图无法展示跨年事件的关系;\n\u003cimg src=\"https://test-srt1540.oss-cn-beijing.aliyuncs.com/time1-2.png\" alt=\"time1-2\"\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003e第三次设计，如图。方案改动：1.取消柱状图视图，使用泳道时间轴方式展示事件的前后关系；2.在检索上将基于之前的搜索结果进行处理以提高效率；3.在日历的每个格子下加入事件类型\n讨论后存在问题有：\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e1.泳道事件轴事件重叠下，视觉负担重且不清晰；\u003c/li\u003e\n\u003cli\u003e2.该功能检索应脱离之前功能，单独成为一个功能模块；\u003c/li\u003e\n\u003cli\u003e3.视图仅提示该天有信息即可；\n\u003cimg src=\"https://test-srt1540.oss-cn-beijing.aliyuncs.com/time1-3.png\" alt=\"time1-3\"\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003e第四次设计，如上述设计产出。方案改动：1.回归柱状图视图，并使用拖拉调整时间；2.日历视图简洁展示；3.检索以应用为单位；\n讨论后同意作为目前阶段的开发方案。\u003c/p\u003e\n\u003ch2 id=\"文档方面\"\u003e文档方面\u003c/h2\u003e\n\u003cp\u003e由于公司暂无系统输出文档的标准流程，该功能的需求文档由自己私下编写完成，已完成该功能的PRD文档。\n\u003ca href=\"https://test-srt1540.oss-cn-beijing.aliyuncs.com/%E6%97%B6%E5%BA%8F%E5%88%86%E6%9E%90%E5%8A%9F%E8%83%BD%E9%9C%80%E6%B1%82%E6%96%87%E6%A1%A3V1.4.docx\" target=\"_blank\"\u003e下载文档\u003c/a\u003e\n\u003c/p\u003e","readingTime":1,"tags":["Hugo","博客"],"title":"时序分析功能","url":"/posts/time-analysis/"},{"author":null,"avatar":null,"categories":["技术"],"description":"\u003cp\u003e欢迎来到我的博客！\u003c/p\u003e\n\u003cp\u003e这是我的第一篇文章。网站为Hugo构建的静态网页，非常适合用来构建博客。\u003c/p\u003e\n\u003cp\u003e希望你喜欢这篇博客！\u003c/p\u003e","readingTime":1,"tags":["Hugo","博客"],"title":"Hello World","url":"/posts/hello-world/"}];
+  var fuseOptions = {
+    includeScore: true,
+    threshold: 0.4,
+    keys: ["title", "description", "categories", "tags", "author"]
+  };
+  var fuse = new Fuse(fuseData, fuseOptions);
+  window.fuse = fuse;
+</script>
+
+
+    
+
+    
+
+    
+
+    
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/ionicons.esm.js" integrity="sha256-/IFmi82bIhdYWctu0UddSlJqpnzWm7Vh2C4CM32wF/k=" crossorigin="anonymous"></script>
+    <script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/ionicons.js" integrity="sha256-mr7eJMX3VC3F7G32mk4oWp1C6a2tlMYxUdptfT7uKI8=" crossorigin="anonymous"></script>
+  </body>
+</html>

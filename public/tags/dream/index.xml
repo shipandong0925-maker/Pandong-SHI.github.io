@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Dream on ShiPanDong&#39;s Blog</title>
+    <link>https://example.org/tags/dream/</link>
+    <description>Recent content in Dream on ShiPanDong&#39;s Blog</description>
+    <generator>Hugo</generator>
+    <language>zh</language>
+    <lastBuildDate>Wed, 28 Jan 2026 10:00:00 +0800</lastBuildDate>
+    <atom:link href="https://example.org/tags/dream/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hugo Theme Dream: Post Page Features</title>
+      <link>https://example.org/posts/hugo-dream-features/</link>
+      <pubDate>Wed, 28 Jan 2026 10:00:00 +0800</pubDate>
+      <guid>https://example.org/posts/hugo-dream-features/</guid>
+      <description>深入探讨 Hugo Theme Dream 的文章页面功能特性。</description>
+    </item>
+  </channel>
+</rss>

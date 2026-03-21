@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>支持 on ShiPanDong&#39;s Blog</title>
+    <link>https://example.org/tags/%E6%94%AF%E6%8C%81/</link>
+    <description>Recent content in 支持 on ShiPanDong&#39;s Blog</description>
+    <generator>Hugo</generator>
+    <language>zh</language>
+    <lastBuildDate>Mon, 03 Jun 2019 10:00:00 +0800</lastBuildDate>
+    <atom:link href="https://example.org/tags/%E6%94%AF%E6%8C%81/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Buy Me a Coffee</title>
+      <link>https://example.org/posts/buy-me-coffee/</link>
+      <pubDate>Mon, 03 Jun 2019 10:00:00 +0800</pubDate>
+      <guid>https://example.org/posts/buy-me-coffee/</guid>
+      <description>如果你喜欢我的工作或觉得它们有帮助，可以考虑给我买杯咖啡以鼓励我创建更多项目。</description>
+    </item>
+  </channel>
+</rss>

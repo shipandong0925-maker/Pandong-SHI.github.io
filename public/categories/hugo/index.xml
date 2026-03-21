@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Hugo on ShiPanDong&#39;s Blog</title>
+    <link>https://example.org/categories/hugo/</link>
+    <description>Recent content in Hugo on ShiPanDong&#39;s Blog</description>
+    <generator>Hugo</generator>
+    <language>zh</language>
+    <lastBuildDate>Wed, 28 Jan 2026 10:00:00 +0800</lastBuildDate>
+    <atom:link href="https://example.org/categories/hugo/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hugo Theme Dream: Post Page Features</title>
+      <link>https://example.org/posts/hugo-dream-features/</link>
+      <pubDate>Wed, 28 Jan 2026 10:00:00 +0800</pubDate>
+      <guid>https://example.org/posts/hugo-dream-features/</guid>
+      <description>深入探讨 Hugo Theme Dream 的文章页面功能特性。</description>
+    </item>
+    <item>
+      <title>Hugo 教程系列 1: Meta Tags for SEO</title>
+      <link>https://example.org/posts/hugo-tutorial-meta-tags/</link>
+      <pubDate>Mon, 15 Dec 2025 10:00:00 +0800</pubDate>
+      <guid>https://example.org/posts/hugo-tutorial-meta-tags/</guid>
+      <description>完整的 Hugo 教程系列第一部分，讲解 Meta Tags 对于 SEO 的重要性和实现方法。</description>
+    </item>
+  </channel>
+</rss>

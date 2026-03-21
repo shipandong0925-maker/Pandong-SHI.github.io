@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Posts on ShiPanDong&#39;s Blog</title>
+    <link>https://example.org/posts/</link>
+    <description>Recent content in Posts on ShiPanDong&#39;s Blog</description>
+    <generator>Hugo</generator>
+    <language>zh</language>
+    <lastBuildDate>Sat, 21 Mar 2026 16:32:34 +0800</lastBuildDate>
+    <atom:link href="https://example.org/posts/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>时序分析功能</title>
+      <link>https://example.org/posts/time-analysis/</link>
+      <pubDate>Sat, 21 Mar 2026 16:32:34 +0800</pubDate>
+      <guid>https://example.org/posts/time-analysis/</guid>
+      <description>&lt;h2 id=&#34;概览&#34;&gt;概览&lt;/h2&gt;&#xA;&lt;h2 id=&#34;项目简介&#34;&gt;项目简介&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;时序分析功能是电子取证软件中一个依据时间信息检索的功能，包括日历视图和柱状图视图两个部分。它尝试去解决针对办案人员在电子取证时，对特定时间段下的可疑信息进行指向性检索的痛点和需求。&lt;/li&gt;&#xA;&lt;li&gt;它是我在南京拓界信息实习（25.9-26.2）期间负责的一个小功能。目前该产品已经上线，以下我将对我所完成的功能进行脱敏展示。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;项目亮点&#34;&gt;项目亮点&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;针对案件关联信息前后时间阶段，挖掘并分析了取证人员的痛点和需求，产出项目方向&lt;/li&gt;&#xA;&lt;li&gt;设计了该功能的外观，结构，使用墨刀制作了原型&lt;/li&gt;&#xA;&lt;li&gt;配备记事本功能，可将不同事件与信息串联展示&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;我的工作&#34;&gt;我的工作&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;参与前期该功能需求讨论&lt;/li&gt;&#xA;&lt;li&gt;设计并根据需求不断修改，经历四次迭代版本&lt;/li&gt;&#xA;&lt;li&gt;提交需求文档和对接功能的开发&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;设计产出&#34;&gt;设计产出&lt;/h2&gt;&#xA;&lt;p&gt;如图所示&#xA;&lt;img src=&#34;https://test-srt1540.oss-cn-beijing.aliyuncs.com/time-analysis.png&#34; alt=&#34;time-analysis&#34;&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;产品设计&#34;&gt;产品设计&lt;/h2&gt;&#xA;&lt;h3 id=&#34;设计目的&#34;&gt;设计目的&lt;/h3&gt;&#xA;&lt;p&gt;在对美亚超级分析大师的竞品调研中，发现其时序分析功能设计简陋且搜索结果堆状展示，无明显区分功能；同时期部分客户透露对某段时间的信息进行特异化搜索的需求，因此决定加入时序分析功能&lt;/p&gt;&#xA;&lt;h3 id=&#34;设计过程&#34;&gt;设计过程&lt;/h3&gt;&#xA;&lt;p&gt;第一次设计时，仅凭感觉进行设计，第一版设计如图所示。&#xA;&lt;img src=&#34;https://test-srt1540.oss-cn-beijing.aliyuncs.com/time1-1.png&#34; alt=&#34;time1-1&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;讨论后存在的问题有：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;1.检索粒度太大，会造成使用不确定性，影响软件稳定性；&lt;/li&gt;&#xA;&lt;li&gt;2.柱状图很难判断时间；&lt;/li&gt;&#xA;&lt;li&gt;3.原型保真度低&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;第二次设计，基于以上意见，设计出第二版如图。该方案下，将视图分为日历视图和柱状图视图；并将检索粒度变成应用；&#xA;讨论后存在问题有：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;1.日历视图应将十二月整体展示；&lt;/li&gt;&#xA;&lt;li&gt;2.筛选功能太细致，造成用户使用负担；&lt;/li&gt;&#xA;&lt;li&gt;3.柱状图界面的指标太多;&lt;/li&gt;&#xA;&lt;li&gt;4.柱状图无法展示跨年事件的关系;&#xA;&lt;img src=&#34;https://test-srt1540.oss-cn-beijing.aliyuncs.com/time1-2.png&#34; alt=&#34;time1-2&#34;&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;第三次设计，如图。方案改动：1.取消柱状图视图，使用泳道时间轴方式展示事件的前后关系；2.在检索上将基于之前的搜索结果进行处理以提高效率；3.在日历的每个格子下加入事件类型&#xA;讨论后存在问题有：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;1.泳道事件轴事件重叠下，视觉负担重且不清晰；&lt;/li&gt;&#xA;&lt;li&gt;2.该功能检索应脱离之前功能，单独成为一个功能模块；&lt;/li&gt;&#xA;&lt;li&gt;3.视图仅提示该天有信息即可；&#xA;&lt;img src=&#34;https://test-srt1540.oss-cn-beijing.aliyuncs.com/time1-3.png&#34; alt=&#34;time1-3&#34;&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;第四次设计，如上述设计产出。方案改动：1.回归柱状图视图，并使用拖拉调整时间；2.日历视图简洁展示；3.检索以应用为单位；&#xA;讨论后同意作为目前阶段的开发方案。&lt;/p&gt;&#xA;&lt;h2 id=&#34;文档方面&#34;&gt;文档方面&lt;/h2&gt;&#xA;&lt;p&gt;由于公司暂无系统输出文档的标准流程，该功能的需求文档由自己私下编写完成，已完成该功能的PRD文档。&#xA;&lt;a href=&#34;https://test-srt1540.oss-cn-beijing.aliyuncs.com/%E6%97%B6%E5%BA%8F%E5%88%86%E6%9E%90%E5%8A%9F%E8%83%BD%E9%9C%80%E6%B1%82%E6%96%87%E6%A1%A3V1.4.docx&#34; target=&#34;_blank&#34;&gt;下载文档&lt;/a&gt;&#xA;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Hello World</title>
+      <link>https://example.org/posts/hello-world/</link>
+      <pubDate>Fri, 20 Mar 2026 10:00:00 +0800</pubDate>
+      <guid>https://example.org/posts/hello-world/</guid>
+      <description>&lt;p&gt;欢迎来到我的博客！&lt;/p&gt;&#xA;&lt;p&gt;这是我的第一篇文章。网站为Hugo构建的静态网页，非常适合用来构建博客。&lt;/p&gt;&#xA;&lt;p&gt;希望你喜欢这篇博客！&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
